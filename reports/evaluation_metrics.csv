@@ -1,0 +1,5 @@
+evaluation_source,dataset,model,accuracy,loss,precision_open,recall_open,f1_open,precision_closed,recall_closed,f1_closed,notes
+Kaggle Notebook Output (d-project.ipynb Cell 11-13),"MRL Eye Test Split (16,981 images)","CNN (64x64 Grayscale, before CEW fine-tune)",0.9529,0.1226,0.98,0.92,0.95,0.93,0.98,0.95,"Verified from executed Kaggle notebook cell output; support: Open=8591, Closed=8390."
+Kaggle Notebook Manual Table (d-project.ipynb Cell 26 - Unverified),Unspecified in notebook,Traditional Image Processing,0.78,,,,,,,,Manually typed comparison table in notebook; not independently verified by test run.
+Kaggle Notebook Manual Table (d-project.ipynb Cell 26 - Unverified),Unspecified in notebook,CNN (Only),0.85,,,,,,,,Manually typed comparison table in notebook; not independently verified by test run.
+Kaggle Notebook Manual Table (d-project.ipynb Cell 26 - Unverified),Unspecified in notebook,Proposed YOLO + CNN,0.91,,,,,,,,Manually typed comparison table in notebook; not independently verified by test run.

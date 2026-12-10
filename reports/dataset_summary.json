@@ -1,0 +1,229 @@
+{
+  "generated_at_utc": "2026-12-10T09:53:45.925813+00:00",
+  "total_images_available_locally": 86258,
+  "datasets": {
+    "mrl_eye_dataset": {
+      "available": true,
+      "path": "C:\\Users\\plred\\OneDrive - Vignan University\\Documents\\Driver-Drowsiness-Detection\\data\\raw\\mrl\\data",
+      "total_images": 84898,
+      "train_images": 50937,
+      "val_images": 16980,
+      "test_images": 16981,
+      "split_class_distribution": {
+        "train": {
+          "awake": 25770,
+          "sleepy": 25167
+        },
+        "val": {
+          "awake": 8591,
+          "sleepy": 8389
+        },
+        "test": {
+          "awake": 8591,
+          "sleepy": 8390
+        }
+      },
+      "corrupted_count": 0,
+      "corrupted_files": [],
+      "unique_subjects_per_split": {
+        "train": 37,
+        "val": 37,
+        "test": 37
+      },
+      "subject_level_overlap": {
+        "train_val": 37,
+        "train_test": 37,
+        "val_test": 37
+      },
+      "exact_image_hash_overlap_across_splits": {
+        "train_val": 12,
+        "train_test": 3,
+        "val_test": 7
+      },
+      "supporting_files": {
+        "labels.txt": "data\\labels.txt",
+        "labels.txt_preview": "awake\nsleepy\n",
+        "readme.md": "data\\readme.md",
+        "readme.md_preview": "# MRL Infrared Eye Images Dataset for Drowsiness Detection (Forked Version)\n\nThis dataset is a **forked version** of the original MRL Eye Dataset, containing infrared eye images categorized into **Awake** and **Sleepy** states. It is split into training, validation, and test sets, comprising over 85,000 images captured under various lighting conditions using multiple sensors. This dataset is tailored for tasks such as eye detection, gaze estimation, blink detection, and drowsiness analysis in computer vision.\n\n## Dataset Structure:\n- **Train**: Awake (25,770), Sleepy (25,167)\n- **Validation**: Awake (8,591), Sleepy (8,389)\n- **Test**: Awake (8,591), Sleepy (8,390)\n\n## Directory Tree:\n```data/ train/ awake/ sleepy/ val/ awake/ sleepy/ test/ awake/ sleepy/ ```\n\n\n## Metadata:\n- **subject_id**: Unique identifier for each subject (37 subjects)\n- **Attributes**: Eye state, gender, glasses, reflections, lighting, and sensor ID\n\n## Original Dataset Overview\n\nThe **MRL Eye Dataset** is a large-",
+        "README.md": "data\\README.md",
+        "README.md_preview": "# MRL Infrared Eye Images Dataset for Drowsiness Detection (Forked Version)\n\nThis dataset is a **forked version** of the original MRL Eye Dataset, containing infrared eye images categorized into **Awake** and **Sleepy** states. It is split into training, validation, and test sets, comprising over 85,000 images captured under various lighting conditions using multiple sensors. This dataset is tailored for tasks such as eye detection, gaze estimation, blink detection, and drowsiness analysis in computer vision.\n\n## Dataset Structure:\n- **Train**: Awake (25,770), Sleepy (25,167)\n- **Validation**: Awake (8,591), Sleepy (8,389)\n- **Test**: Awake (8,591), Sleepy (8,390)\n\n## Directory Tree:\n```data/ train/ awake/ sleepy/ val/ awake/ sleepy/ test/ awake/ sleepy/ ```\n\n\n## Metadata:\n- **subject_id**: Unique identifier for each subject (37 subjects)\n- **Attributes**: Eye state, gender, glasses, reflections, lighting, and sensor ID\n\n## Original Dataset Overview\n\nThe **MRL Eye Dataset** is a large-",
+        "get_info.py": "data\\get_info.py",
+        "split_data.py": "data\\split_data.py"
+      },
+      "usage": "Primary CNN training, validation, and test evaluation (existing splits preserved)."
+    },
+    "cew_dataset": {
+      "available": true,
+      "path": "C:\\Users\\plred\\OneDrive - Vignan University\\Documents\\Driver-Drowsiness-Detection\\data\\raw\\cew",
+      "total_images": 1192,
+      "valid_images": 1192,
+      "corrupted_count": 0,
+      "corrupted_files": [],
+      "duplicate_hash_groups": 0,
+      "duplicate_extra_files": 0,
+      "dimension_distribution_top10": {
+        "65x65": 12,
+        "168x168": 11,
+        "48x48": 11,
+        "212x212": 11,
+        "82x82": 9,
+        "57x57": 8,
+        "100x100": 8,
+        "160x160": 8,
+        "91x91": 7,
+        "135x135": 7
+      },
+      "folder_distribution": {
+        "dataset_B_FacialImages_highResolution": 1192
+      },
+      "filename_pattern_summary": {
+        "closed_keyword": 1192
+      },
+      "likely_full_facial_images": true,
+      "notebook_audit_warning": "Original notebook Cell 17 assigns y_cew = np.ones(len(X_cew)) to all CEW images and resizes full images to 64x64 without eye-region cropping. Inspect labels and apply eye-region extraction before fine-tuning.",
+      "usage": "External / fine-tuning inspection (requires verified labels and eye cropping)."
+    },
+    "simuletic_dms_dataset": {
+      "available": true,
+      "path": "C:\\Users\\plred\\OneDrive - Vignan University\\Documents\\Driver-Drowsiness-Detection\\data\\raw\\dms\\Simuletic_DMS_Dataset",
+      "total_images": 168,
+      "valid_images": 168,
+      "corrupted_images": [],
+      "duplicate_hash_groups": 0,
+      "dimension_distribution": {
+        "464x688": 168
+      },
+      "json_annotation_files": 6,
+      "video_files": 6,
+      "sequence_frame_counts": {
+        "driver_full_sleep": 29,
+        "driver_full_sleep2": 26,
+        "driver_full_sleep3": 28,
+        "driver_full_sleep4": 28,
+        "driver_microsleep2": 28,
+        "driver_no_sleep": 29
+      },
+      "annotated_eye_state_distribution": {
+        "Open": 41,
+        "Drowsy/Microsleep": 25,
+        "Closed": 102
+      },
+      "zone_distribution": {
+        "Zone_On_Road": 66,
+        "N/A (Eyes Closed)": 102
+      },
+      "sequences": {
+        "driver_full_sleep": {
+          "source_video": "./driver_full_sleep.mp4",
+          "metadata_version": "Simuletic DMS v5.1",
+          "annotated_samples": 29,
+          "eye_state_counts": {
+            "Open": 9,
+            "Drowsy/Microsleep": 2,
+            "Closed": 18
+          },
+          "max_perclos": 0.272
+        },
+        "driver_full_sleep2": {
+          "source_video": "./driver_full_sleep2.mp4",
+          "metadata_version": "Simuletic DMS v5.1",
+          "annotated_samples": 26,
+          "eye_state_counts": {
+            "Open": 1,
+            "Closed": 25
+          },
+          "max_perclos": 0.292
+        },
+        "driver_full_sleep3": {
+          "source_video": "./driver_full_sleep3.mp4",
+          "metadata_version": "Simuletic DMS v5.1",
+          "annotated_samples": 28,
+          "eye_state_counts": {
+            "Closed": 22,
+            "Open": 6
+          },
+          "max_perclos": 0.349
+        },
+        "driver_full_sleep4": {
+          "source_video": "./driver_full_sleep4.mp4",
+          "metadata_version": "Simuletic DMS v5.1",
+          "annotated_samples": 28,
+          "eye_state_counts": {
+            "Open": 1,
+            "Drowsy/Microsleep": 9,
+            "Closed": 18
+          },
+          "max_perclos": 0.276
+        },
+        "driver_microsleep2": {
+          "source_video": "./driver_microsleep2.mp4",
+          "metadata_version": "Simuletic DMS v5.1",
+          "annotated_samples": 28,
+          "eye_state_counts": {
+            "Drowsy/Microsleep": 7,
+            "Closed": 18,
+            "Open": 3
+          },
+          "max_perclos": 0.264
+        },
+        "driver_no_sleep": {
+          "source_video": "./driver_no_sleep.mp4",
+          "metadata_version": "Simuletic DMS v5.1",
+          "annotated_samples": 29,
+          "eye_state_counts": {
+            "Open": 21,
+            "Drowsy/Microsleep": 7,
+            "Closed": 1
+          },
+          "max_perclos": 0.299
+        }
+      },
+      "videos": {
+        "driver_full_sleep2_annotated.mp4": {
+          "readable": true,
+          "frames": 141,
+          "fps": 24.0,
+          "resolution": "464x688"
+        },
+        "driver_full_sleep3_annotated.mp4": {
+          "readable": true,
+          "frames": 141,
+          "fps": 24.0,
+          "resolution": "464x688"
+        },
+        "driver_full_sleep4_annotated.mp4": {
+          "readable": true,
+          "frames": 141,
+          "fps": 24.0,
+          "resolution": "464x688"
+        },
+        "driver_full_sleep_annotated.mp4": {
+          "readable": true,
+          "frames": 145,
+          "fps": 24.0,
+          "resolution": "464x688"
+        },
+        "driver_microsleep2_annotated.mp4": {
+          "readable": true,
+          "frames": 141,
+          "fps": 24.0,
+          "resolution": "464x688"
+        },
+        "driver_no_sleep_annotated.mp4": {
+          "readable": true,
+          "frames": 145,
+          "fps": 24.0,
+          "resolution": "464x688"
+        }
+      },
+      "usage": "Video-based drowsiness demo, sequential frame analysis, external eye-state evaluation, alert testing."
+    }
+  },
+  "notebook_baseline_counts_observed": {
+    "mrl_train_found_in_notebook": 50937,
+    "mrl_val_found_in_notebook": 16980,
+    "mrl_test_found_in_notebook": 16981,
+    "mrl_test_open_support": 8591,
+    "mrl_test_closed_support": 8390
+  }
+}

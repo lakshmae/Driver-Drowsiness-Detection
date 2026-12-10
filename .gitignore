@@ -1,0 +1,42 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.pytest_cache/
+.keras_cache/
+.ultralytics_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+
+# Dataset archives and raw/processed data
+*.zip
+data/raw/
+data/processed/
+
+# Model weights (large binaries excluded by default; see models/README.md)
+models/*
+!models/README.md
+
+# Local logs and temporary videos
+logs/
+*.log
+*.mp4
+*.avi
+*.mov
+
+# OS files
+.DS_Store
+Thumbs.db
