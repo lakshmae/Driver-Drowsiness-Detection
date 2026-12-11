@@ -4,6 +4,7 @@ Page 2: Live Webcam Drowsiness Detection (Streamlit WebRTC).
 
 from __future__ import annotations
 
+import sys
 import threading
 import time
 from collections import deque
@@ -163,7 +164,7 @@ class DrowsinessVideoProcessor(VideoProcessorBase):
 
             if snap.trigger_alarm:
                 self.latest_state["alarm_seq"] += 1
-                if self.alarm_enabled:
+                if self.alarm_enabled and sys.platform == "win32":
                     self.alarm_player.play_async()
 
             if snap.new_drowsiness_event:
@@ -229,6 +230,7 @@ with left_col:
         key=st.session_state.webrtc_key,
         mode=WebRtcMode.SENDRECV,
         video_processor_factory=DrowsinessVideoProcessor,
+        rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
         media_stream_constraints={
             "video": {"width": {"ideal": cam_w}, "height": {"ideal": cam_h}},
             "audio": False,
@@ -281,6 +283,10 @@ def _render_telemetry_panel() -> None:
 
     st.metric("Alarm Status", "Enabled (440 Hz)" if alarm_enabled else "Muted")
     st.caption("*Drowsiness Score represents threshold progress `(closed_frames / threshold) × 100`, not a calibrated probability.")
+
+    if sys.platform != "win32" and ctx.state.playing and alarm_enabled and state["alarm_seq"] > st.session_state.last_alarm_seq:
+        st.session_state.last_alarm_seq = state["alarm_seq"]
+        st.audio(generate_alarm_wav_bytes(), format="audio/wav", autoplay=True)
 
 
 def _render_history_panel() -> None:

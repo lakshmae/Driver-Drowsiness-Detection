@@ -1,0 +1,15 @@
+services:
+  driverguard-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: driverguard-ai
+    ports:
+      - "8501:8501"
+    environment:
+      - PORT=8501
+    volumes:
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./data/raw/dms:/app/data/raw/dms:ro
+    restart: unless-stopped
