@@ -5,6 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
+    HOME=/tmp \
     PORT=8501
 
 WORKDIR /app
@@ -36,9 +37,10 @@ COPY scripts/ ./scripts/
 COPY reports/ ./reports/
 COPY models/ ./models/
 
-# Ensure runtime directories exist and download yolov8n-pose.pt if not already in models/
+# Ensure runtime directories exist, are writable by non-root HF Spaces user, and download yolov8n-pose.pt
 RUN mkdir -p /app/logs /app/data/raw/dms /app/.keras_cache /app/.ultralytics_cache && \
-    python scripts/download_models.py
+    python scripts/download_models.py && \
+    chmod -R 777 /app/logs /app/models /app/data /app/.keras_cache /app/.ultralytics_cache
 
 EXPOSE 8501
 
