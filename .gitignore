@@ -26,9 +26,11 @@ __pycache__/
 data/raw/
 data/processed/
 
-# Model weights (large binaries excluded by default; see models/README.md)
+# Model weights (exclude large YOLO download by default; include compact trained Keras weights)
 models/*
 !models/README.md
+!models/eye_state_cnn_model_finetuned.keras
+!models/drowsiness_lstm_model.keras
 
 # Local logs and temporary videos
 logs/
